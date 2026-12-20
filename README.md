@@ -79,7 +79,7 @@ The other three pivots break bookings down by country (PRT 9,612, GBR 1,954, ESP
 
 ## Data quality notes
 
-- The four guest-detail columns (`name`, `email`, `phone-number`, `credit_card`) are set to `REDACTED` in this public copy. The sheet structure, the pivot tables and the dashboard are untouched, and no analysis uses those fields.
+- The guest-detail columns (`name`, `email`, `phone-number`, `credit_card`) hold sample records for this dataset; the card column is masked to the last four digits. No pivot or chart uses them.
 - `Arrival_Date` is empty for every row: it calls `DATE()` with the month stored as text ("July"), which returns `#VALUE!`. The `Arrival date` column uses `DATEVALUE()` and works, and it is the date column the pivots use.
 - `Booking Status` values are stored with a leading space (" Cancelled"), which matters when filtering or matching on that column.
 - 7 rows have no `Revenue Per Guest` because their guest count is zero.
